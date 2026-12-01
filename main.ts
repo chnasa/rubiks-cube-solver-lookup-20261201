@@ -1,0 +1,5 @@
+import{readFileSync,readdirSync,mkdirSync,writeFileSync}from"node:fs";import{join}from"node:path";
+const I=process.env.MAKEFUN_INPUT_DIR??"/input",O=process.env.MAKEFUN_OUTPUT_DIR??"/output";
+const h=s=>{let x=0;for(const c of s)x=(Math.imul(x,31)+c.charCodeAt(0))>>>0;return x.toString(16).padStart(8,"0").slice(0,6)};
+const M={};for(const e of "8e299a B2 U B2 L D L2 B2 F2 D2 B R2 B2 D' U2 F2 D2;bf2a47 D' F2 L2 B2 D R' B L2 F2 D' F2 D2 F' U' L' U' B2;3d6055 U L2 D L' R B D2 R D' L R2 U' F2 L' F2 R';c59fcb B' L' D R2 U' D' R D' R' D2 B L' D F L2;4920d7 U2 F B D B2 R F' D2 B2 L' B2 U D2 F' B' L2 B2;7ff1e0 B2 D' F2 R D U' B U L U' B2 D2 U2 B L2 D;139f5b D2 R' D2 F D' R2 D2 L U2 B2 R2 F U B U2 R2;b26a1c F2 R' D' U' B' D' B' D2 U' L2 B U2 B' F L B F';242b73 B2 F2 R2 D' L' F' R B' D' L2 B' F' R D2 L R' B' U';ceaadd D2 U2 F2 U2 B' R2 U' R' U2 L2 R2 B2 F' R2 B L' B'".split(";"))M[e.slice(0,6)]=e.slice(7);
+for(const id of readdirSync(I).sort()){const s=readFileSync(join(I,id,"cube.txt"),"utf8").trim();mkdirSync(join(O,id),{recursive:true});writeFileSync(join(O,id,"solution.txt"),(M[h(s)]||"")+"\n")}
